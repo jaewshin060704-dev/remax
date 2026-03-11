@@ -3,45 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REMAX Professional - High-End Trading</title>
+    <title>REMAX Pro - Elite Trading Terminal</title>
     <style>
         :root {
-            --bg-main: #0b0e11;
-            --bg-card: #1e2329;
-            --text-primary: #eaecef;
-            --text-secondary: #848e9c;
-            --up: #2ebd85;
-            --down: #f6465d;
-            --accent: #f0b90b;
-            --border: #2b3139;
+            --bg-main: #0b0e11; --bg-card: #1e2329; --text-primary: #eaecef;
+            --text-secondary: #848e9c; --up: #2ebd85; --down: #f6465d;
+            --accent: #f0b90b; --border: #2b3139;
         }
 
-        /* 스크롤바 커스텀 */
+        /* 스크롤바 디자인 */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
         ::-webkit-scrollbar-thumb { background: #3b424d; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4b525d; }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            font-family: 'Inter', -apple-system, sans-serif;
-            margin: 0; height: 100vh; display: flex; flex-direction: column;
-            overflow: hidden;
+            background-color: var(--bg-main); color: var(--text-primary);
+            font-family: 'Inter', -apple-system, sans-serif; margin: 0; height: 100vh;
+            display: flex; flex-direction: column; overflow: hidden;
         }
 
         header {
             height: 60px; padding: 0 24px; display: flex; justify-content: space-between;
-            align-items: center; border-bottom: 1px solid var(--border); background: var(--bg-main);
+            align-items: center; border-bottom: 1px solid var(--border);
         }
         .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; }
         .logo span { color: var(--accent); }
-
-        .auth-buttons button {
-            background: none; border: 1px solid var(--border); color: var(--text-primary);
-            padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 8px;
-        }
-        .btn-join { background: var(--accent) !important; color: #000 !important; border: none !important; font-weight: bold; }
 
         .main-container { display: flex; flex: 1; overflow: hidden; }
 
@@ -55,34 +41,48 @@
         .coin-item:hover { background: #2b3139; }
         .coin-item.active { background: #2b3139; border-left: 4px solid var(--accent); }
 
-        .trade-history { height: 250px; padding: 15px; overflow-y: auto; background: #000; }
-        .history-title { color: var(--text-secondary); margin-bottom: 12px; font-weight: bold; font-size: 0.75rem; border-bottom: 1px solid #222; padding-bottom: 5px; }
-        .history-item { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .trade-history { height: 220px; padding: 15px; overflow-y: auto; background: #000; }
+        .history-title { color: var(--text-secondary); margin-bottom: 10px; font-weight: bold; font-size: 0.7rem; border-bottom: 1px solid #222; padding-bottom: 5px; }
+        .history-item { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; }
 
         /* 중앙 차트 */
         .content-area { flex: 1; display: flex; flex-direction: column; }
         #tradingview_widget { flex: 1; }
 
         /* 오른쪽 패널 */
-        .option-panel { width: 300px; background: var(--bg-card); padding: 20px; display: flex; flex-direction: column; gap: 18px; border-left: 1px solid var(--border); }
-        .balance-card { background: #2b3139; padding: 18px; border-radius: 8px; border-left: 4px solid var(--accent); }
+        .option-panel { width: 300px; background: var(--bg-card); padding: 20px; display: flex; flex-direction: column; gap: 15px; border-left: 1px solid var(--border); }
+        .balance-card { background: #2b3139; padding: 15px; border-radius: 8px; border-left: 4px solid var(--accent); }
         
+        /* 원형 타이머 스타일 */
+        .timer-section {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 15px; background: #2b3139; border-radius: 8px;
+        }
+        .circular-timer { position: relative; width: 80px; height: 80px; }
+        .circular-timer svg { width: 80px; height: 80px; transform: rotate(-90deg); }
+        .circular-timer circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+        .bg-circle { stroke: #3b424d; }
+        .progress-circle {
+            stroke: var(--accent); stroke-dasharray: 226; stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+        .timer-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 1.3rem; font-weight: bold; color: var(--accent);
+        }
+
         .time-select { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .time-btn { 
             background: #0b0e11; border: 1px solid var(--border); color: var(--text-secondary); 
             padding: 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem; font-weight: bold;
         }
-        .time-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(240, 185, 11, 0.05); }
+        .time-btn.active { border-color: var(--accent); color: var(--accent); }
 
-        .bet-input-box label { font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 8px; }
         .bet-input { width: 90%; background: #000; border: 1px solid var(--border); color: white; padding: 12px; border-radius: 4px; font-size: 1rem; }
-        
         .bet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .bet-btn { height: 75px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: 0.2s; }
-        .bet-btn:active { transform: scale(0.95); }
-        .call { background: var(--up); color: white; }
-        .put { background: var(--down); color: white; }
+        .bet-btn { height: 75px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; color: white; }
+        .call { background: var(--up); }
+        .put { background: var(--down); }
 
         /* 모달 */
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 1000; }
@@ -95,22 +95,19 @@
     <header>
         <div class="logo">RE<span>MAX</span></div>
         <div id="auth-section">
-            <button onclick="openModal('login')">Log In</button>
-            <button class="btn-join" onclick="openModal('signup')">Sign Up</button>
+            <button onclick="openModal()" style="background:var(--accent); border:none; padding:10px 20px; border-radius:4px; font-weight:bold; cursor:pointer;">START TRADING</button>
         </div>
         <div id="user-section" class="hidden">
             <span id="user-display" style="color:var(--accent); font-weight:bold;"></span>
-            <button onclick="logout()" style="background:none; border:none; color:var(--text-secondary); cursor:pointer; text-decoration:underline; font-size:0.8rem; margin-left:10px;">Logout</button>
+            <button onclick="logout()" style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:0.8rem; margin-left:10px; text-decoration:underline;">Logout</button>
         </div>
     </header>
 
     <div class="main-container">
         <div class="sidebar">
-            <div class="coin-list" id="coin-list">
-                <div style="padding:20px; color:var(--text-secondary); font-size:0.8rem;">Connecting to Market...</div>
-            </div>
+            <div class="coin-list" id="coin-list"></div>
             <div class="trade-history">
-                <div class="history-title">RECENT TRADE HISTORY</div>
+                <div class="history-title">LIVE POSITION & HISTORY</div>
                 <div id="history-items"></div>
             </div>
         </div>
@@ -121,25 +118,25 @@
 
         <div class="option-panel">
             <div class="balance-card">
-                <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Available Balance</div>
-                <div id="balance-val" style="font-size: 1.6rem; font-weight: bold; margin-top:5px; color:var(--text-primary);">$0.00</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">AVAILABLE BALANCE</div>
+                <div id="balance-val" style="font-size: 1.6rem; font-weight: bold; margin-top:5px;">$0.00</div>
             </div>
 
-            <div class="bet-input-box">
-                <label>Expiration Time</label>
-                <div class="time-select">
-                    <button class="time-btn active" onclick="setTime(1, this)">1M</button>
-                    <button class="time-btn" onclick="setTime(5, this)">5M</button>
-                    <button class="time-btn" onclick="setTime(15, this)">15M</button>
-                    <button class="time-btn" onclick="setTime(30, this)">30M</button>
-                    <button class="time-btn" onclick="setTime(60, this)">1H</button>
+            <div class="timer-section">
+                <div class="circular-timer">
+                    <svg><circle class="bg-circle" cx="40" cy="40" r="36"></circle><circle id="progress" class="progress-circle" cx="40" cy="40" r="36"></circle></svg>
+                    <div id="timer-num" class="timer-text">60</div>
                 </div>
+                <div style="font-size: 0.65rem; color: var(--text-secondary); margin-top: 10px; letter-spacing: 1px;">SETTLEMENT COUNTDOWN</div>
             </div>
 
-            <div class="bet-input-box">
-                <label>Investment Amount (USD)</label>
-                <input type="number" id="bet-amount" class="bet-input" value="100">
+            <div class="time-select">
+                <button class="time-btn active" onclick="setTime(1, this)">1M</button>
+                <button class="time-btn" onclick="setTime(5, this)">5M</button>
+                <button class="time-btn" onclick="setTime(15, this)">15M</button>
             </div>
+
+            <input type="number" id="bet-amount" class="bet-input" value="100">
 
             <div class="bet-grid">
                 <button class="bet-btn call" onclick="handleBet('UP')">CALL (UP)</button>
@@ -150,10 +147,9 @@
 
     <div id="auth-modal" class="modal">
         <div class="modal-content">
-            <h2 id="modal-title" style="margin:0; text-align:center;">REMAX</h2>
-            <input type="text" id="auth-user" placeholder="Enter Nickname" style="padding:15px; background:#000; border:1px solid var(--border); color:white; border-radius:4px;">
-            <button onclick="processAuth()" style="padding:15px; background:var(--accent); border:none; font-weight:bold; cursor:pointer; border-radius:4px;">Continue</button>
-            <button onclick="closeModal()" style="background:none; border:none; color:var(--text-secondary); cursor:pointer;">Cancel</button>
+            <h2 style="margin:0; text-align:center; color:var(--accent);">REMAX LOGIN</h2>
+            <input type="text" id="auth-user" placeholder="Nickname" style="padding:15px; background:#000; border:1px solid var(--border); color:white; border-radius:4px;">
+            <button onclick="processAuth()" style="padding:15px; background:var(--accent); border:none; font-weight:bold; cursor:pointer; border-radius:4px;">LOGIN & GET $10,000</button>
         </div>
     </div>
 
@@ -161,12 +157,11 @@
     <script>
         let currentUser = localStorage.getItem('remax_user');
         let balance = parseFloat(localStorage.getItem('remax_balance')) || 0;
-        let selectedCoin = 'bitcoin';
-        let selectedSymbol = 'BTCUSDT';
+        let selectedCoin = 'BTC'; 
         let selectedTime = 1; 
-        let currentPrice = 0;
-        let priceData = {};
+        let priceData = {}; 
         let activeBets = [];
+        let timerSeconds = 60;
 
         function setTime(min, btn) {
             selectedTime = min;
@@ -178,128 +173,111 @@
             if(currentUser) {
                 document.getElementById('auth-section').classList.add('hidden');
                 document.getElementById('user-section').classList.remove('hidden');
-                document.getElementById('user-display').innerText = `${currentUser}`;
-                document.getElementById('balance-val').innerText = `$${balance.toLocaleString()}`;
+                document.getElementById('user-display').innerText = currentUser;
+                updateBalanceUI();
             }
             fetchPrices();
-            loadChart(selectedSymbol);
-            setInterval(fetchPrices, 3000); 
-            setInterval(checkBets, 1000);   
+            loadChart('BTCUSDT');
+            setInterval(fetchPrices, 3000);
+            setInterval(checkBets, 1000);
+            startVisualTimer();
         }
 
         async function fetchPrices() {
             try {
-                // CryptoCompare API (안정성 강화)
                 const res = await fetch(`https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC,ETH,SOL,XRP,BNB&tsyms=USD`);
                 const result = await res.json();
                 const data = result.RAW;
                 const listEl = document.getElementById('coin-list');
                 listEl.innerHTML = '';
-                
-                const coinIds = { 'BTC': 'bitcoin', 'ETH': 'ethereum', 'SOL': 'solana', 'XRP': 'ripple', 'BNB': 'binancecoin' };
 
                 Object.keys(data).forEach(symbol => {
                     const coin = data[symbol].USD;
-                    const cId = coinIds[symbol];
-                    priceData[cId] = coin.PRICE;
-                    if(cId === selectedCoin) currentPrice = coin.PRICE;
-                    
+                    priceData[symbol] = coin.PRICE;
                     const item = document.createElement('div');
-                    item.className = `coin-item ${cId === selectedCoin ? 'active' : ''}`;
-                    item.onclick = () => { 
-                        selectedCoin = cId; 
-                        selectedSymbol = symbol + 'USDT'; 
-                        loadChart(selectedSymbol); 
-                        fetchPrices(); 
-                    };
+                    item.className = `coin-item ${symbol === selectedCoin ? 'active' : ''}`;
+                    item.onclick = () => { selectedCoin = symbol; loadChart(symbol+'USDT'); fetchPrices(); };
                     const color = coin.CHANGEPCT24HOUR >= 0 ? 'var(--up)' : 'var(--down)';
-                    item.innerHTML = `
-                        <div>
-                            <div style="font-weight:bold">${symbol}/USDT</div>
-                            <div style="font-size:0.7rem; color:var(--text-secondary)">Vol: ${(coin.VOLUME24HOUR/1000).toFixed(1)}K</div>
-                        </div>
-                        <div style="text-align:right">
-                            <div style="font-weight:bold; color:${color}">$${coin.PRICE.toLocaleString()}</div>
-                            <div style="font-size:0.7rem; color:${color}">${coin.CHANGEPCT24HOUR.toFixed(2)}%</div>
-                        </div>
-                    `;
+                    item.innerHTML = `<div><b>${symbol}/USDT</b></div><div style="color:${color}">$${coin.PRICE.toLocaleString()}</div>`;
                     listEl.appendChild(item);
                 });
-            } catch(e) { console.log("Market connection slow..."); }
+            } catch(e) {}
+        }
+
+        function startVisualTimer() {
+            const progressEl = document.getElementById('progress');
+            const textEl = document.getElementById('timer-num');
+            setInterval(() => {
+                timerSeconds--;
+                if(timerSeconds < 0) timerSeconds = 59;
+                textEl.innerText = timerSeconds;
+                const offset = 226 - (226 * timerSeconds) / 60;
+                progressEl.style.strokeDashoffset = offset;
+                if(timerSeconds <= 10) { progressEl.style.stroke = 'var(--down)'; textEl.style.color = 'var(--down)'; }
+                else { progressEl.style.stroke = 'var(--accent)'; textEl.style.color = 'var(--accent)'; }
+            }, 1000);
         }
 
         function handleBet(prediction) {
-            if(!currentUser) return alert('Please Login to Start Trading');
+            if(!currentUser) return openModal();
             const amt = parseFloat(document.getElementById('bet-amount').value);
-            if(amt > balance || amt <= 0) return alert('Check your balance or amount.');
+            if(amt > balance || amt <= 0) return alert('Insufficient Balance!');
 
             const bet = {
                 id: Date.now(),
-                symbol: selectedSymbol,
-                coinId: selectedCoin,
-                entryPrice: currentPrice,
+                symbol: selectedCoin,
+                entryPrice: priceData[selectedCoin],
                 amount: amt,
                 prediction: prediction,
                 endTime: Date.now() + (selectedTime * 60000)
             };
 
             balance -= amt;
-            saveData();
             activeBets.push(bet);
-            addHistory(bet, 'PENDING');
+            updateBalanceUI();
+            saveData();
         }
 
         function checkBets() {
             const now = Date.now();
-            activeBets.forEach((bet, index) => {
-                if(now >= bet.endTime) {
-                    const finalPrice = priceData[bet.coinId];
-                    const win = (bet.prediction === 'UP' && finalPrice > bet.entryPrice) || (bet.prediction === 'DOWN' && finalPrice < bet.entryPrice);
-                    
-                    if(win) {
-                        const winAmt = bet.amount * 1.95;
-                        balance += winAmt;
-                        addHistory(bet, 'WIN', finalPrice);
-                    } else {
-                        addHistory(bet, 'LOSS', finalPrice);
-                    }
-                    activeBets.splice(index, 1);
-                    saveData();
-                }
-            });
-        }
-
-        function addHistory(bet, status, finalPrice = null) {
             const container = document.getElementById('history-items');
-            const item = document.createElement('div');
-            item.className = 'history-item';
-            const color = status === 'WIN' ? 'var(--up)' : (status === 'LOSS' ? 'var(--down)' : 'var(--accent)');
-            item.innerHTML = `
-                <span>${bet.symbol}</span>
-                <span style="color:${color}; font-weight:bold;">${status} ${finalPrice ? '$' + finalPrice.toLocaleString() : '(30s..)'}</span>
-            `;
-            container.prepend(item);
-            if(container.children.length > 10) container.lastChild.remove();
+            container.innerHTML = '';
+
+            for (let i = activeBets.length - 1; i >= 0; i--) {
+                const bet = activeBets[i];
+                const remain = Math.max(0, Math.ceil((bet.endTime - now) / 1000));
+                
+                if (now >= bet.endTime) {
+                    const finalPrice = priceData[bet.symbol];
+                    const win = (bet.prediction === 'UP' && finalPrice > bet.entryPrice) || (bet.prediction === 'DOWN' && finalPrice < bet.entryPrice);
+                    if (win) balance += (bet.amount * 1.95);
+                    activeBets.splice(i, 1);
+                    alert(`[SETTLEMENT] ${bet.symbol} ${bet.prediction}\nResult: ${win ? 'WIN 🚀' : 'LOSS 💀'}\nEntry: ${bet.entryPrice} / Exit: ${finalPrice}`);
+                    saveData();
+                } else {
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    item.innerHTML = `<span>${bet.symbol} (${bet.prediction})</span><span style="color:var(--accent)">${remain}s</span>`;
+                    container.appendChild(item);
+                }
+            }
+            updateBalanceUI();
         }
 
-        function saveData() {
-            localStorage.setItem('remax_balance', balance);
+        function updateBalanceUI() {
             document.getElementById('balance-val').innerText = `$${balance.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
         }
 
-        function openModal(type) { document.getElementById('auth-modal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('auth-modal').style.display = 'none'; }
-        
+        function saveData() { localStorage.setItem('remax_balance', balance); }
+        function openModal() { document.getElementById('auth-modal').style.display = 'flex'; }
         function processAuth() {
             const user = document.getElementById('auth-user').value;
             if(!user) return;
             localStorage.setItem('remax_user', user);
-            // 신규 가입 시 10,000불 지급
-            if(!localStorage.getItem('remax_balance')) localStorage.setItem('remax_balance', '10000');
+            localStorage.setItem('remax_balance', '10000');
             location.reload();
         }
-        
-        function logout() { localStorage.removeItem('remax_user'); location.reload(); }
+        function logout() { localStorage.clear(); location.reload(); }
         function loadChart(s) { new TradingView.widget({"autosize": true, "symbol": `BINANCE:${s}`, "interval": "1", "theme": "dark", "style": "1", "locale": "ko", "container_id": "tradingview_widget", "hide_side_toolbar": true}); }
         window.onload = init;
     </script>
